@@ -18,9 +18,9 @@ export const profile = {
   name: val(env.VITE_NAME, 'Royal Rao'),
   initials: val(env.VITE_INITIALS, 'RR'),
   role: val(env.VITE_ROLE, 'Senior Developer'),
-  headline: val(env.VITE_HEADLINE, 'Full-Stack Engineer & AI Automation Developer'),
+  headline: val(env.VITE_HEADLINE, 'AI Automation Engineer & Full-Stack Developer'),
   blurb:
-    'I build and ship scalable web platforms, AI-driven automation pipelines and data-intensive systems — across frontend, backend, cloud and workflow automation.',
+    'I design and ship scalable web and mobile platforms, self-hosted LLM assistants and RAG-based AI search — production systems that cut manual operations work by 80%+, serve 1,000+ customers a day and power a B2B platform of 500+ clients.',
   location: val(env.VITE_LOCATION, 'New Delhi, India'),
   credential: 'IIT Jodhpur',
   email: val(env.VITE_EMAIL, 'royalrao.edu@gmail.com'),
@@ -43,8 +43,9 @@ export const work = [
       'A B2B eSIM distribution platform serving wholesale partners, plus a customer-facing mobile app and a live provisioning tracker.',
     owned: [
       'TypeScript backend and React frontend for the web platform',
-      'Redis caching and Apache Kafka event pipelines',
-      'Cross-platform mobile app in React Native with a Go service layer',
+      'Redis caching and Apache Kafka event streaming',
+      'Cross-platform mobile app in React Native and Go — one-step eSIM install without QR scanning',
+      'Google Cloud infrastructure (VM, load balancer, DNS, SSL) behind Cloudflare WAF',
       'End-to-end PostgreSQL work — schema design, migrations and query tuning',
     ],
     decisions: [
@@ -53,42 +54,76 @@ export const work = [
       'Go for the provisioning service where throughput and concurrency mattered most',
     ],
     results: [
-      'Secure OTA eSIM activation integrated with upstream provisioning APIs',
-      'End-to-end API and webhook coverage driven through Postman',
+      'Scaled to 500+ clients, 1,000+ eSIM provisions a day and 10,000+ API requests an hour',
+      'Database query latency cut from seconds to milliseconds',
+      'Blocked malicious traffic doubled, from 20% to 40%',
+      '20+ B2B clients onboarded through API setup and end-to-end webhook testing',
     ],
-    tags: ['TypeScript', 'React', 'React Native', 'Go', 'Redis', 'Kafka', 'PostgreSQL'],
+    tags: ['TypeScript', 'React', 'React Native', 'Go', 'Redis', 'Kafka', 'PostgreSQL', 'Google Cloud'],
   },
   {
     company: 'UK Telecom Distribution Ltd.',
-    title: 'AI WhatsApp Support Automation',
+    title: 'AI Support Assistant — WhatsApp & Telegram',
     period: 'Aug 2025 — Present',
     context:
-      'Customer support was absorbing hours of repetitive technical and non-technical queries arriving over WhatsApp.',
+      'Customer support and wholesale onboarding were absorbing hours of repetitive queries arriving over WhatsApp and Telegram, in many languages.',
     owned: [
-      'End-to-end AI support bot on a locally hosted LLM (Ollama / Qwen2.5 7B)',
+      'End-to-end AI assistant on a self-hosted LLM (Ollama / Qwen2.5 7B)',
       'LangChain and FastAPI services for context-aware replies and conversation memory',
-      'WhatsApp Business Platform integration via the Meta Developer console, with multilingual templates',
+      'WhatsApp Business Platform and Telegram Bot API integrations',
       'A companion PWA admin dashboard for live conversation monitoring, analytics and bot configuration',
     ],
     decisions: [
-      'A local LLM rather than a hosted API — customer conversation data never leaves our own infrastructure',
+      'A self-hosted LLM rather than a hosted API — customer conversation data never leaves our own infrastructure',
       'Conversation memory keyed per contact, so multi-turn troubleshooting actually holds context',
       'A PWA over a native app, so the ops team can install the dashboard on any device, with offline support',
     ],
     results: [
-      'Manual support work cut by over 40% through n8n automation workflows',
-      'Common technical queries auto-resolved without a human in the loop',
+      'Manual support and onboarding work cut by 80%+',
+      'Handles 700+ queries a month in 100+ languages',
     ],
-    tags: ['Python', 'Ollama', 'LangChain', 'FastAPI', 'n8n', 'WhatsApp API', 'PWA'],
+    tags: ['Python', 'Ollama', 'Qwen2.5', 'LangChain', 'FastAPI', 'WhatsApp API', 'Telegram', 'PWA'],
+  },
+  {
+    company: 'UK Telecom Distribution Ltd.',
+    title: 'RAG-based AI Product Search',
+    period: 'Aug 2025 — Present',
+    context:
+      'Customers on the retail eSIM storefronts needed help choosing the right plan and quick answers to product questions.',
+    owned: [
+      'RAG search across two customer-facing eSIM sites',
+      'A local LLM (Ollama / Qwen2.5) for answer generation',
+      'Vector search over the product catalogue with Qdrant and pgvector',
+    ],
+    decisions: [
+      'A local LLM instead of a paid API, keeping per-query cost flat as traffic grows',
+    ],
+    results: [
+      '1,000+ customers a day find best-fit eSIM products and get instant answers',
+    ],
+    tags: ['RAG', 'Ollama', 'Qwen2.5', 'Qdrant', 'pgvector', 'LangChain'],
+  },
+  {
+    company: 'UK Telecom Distribution Ltd.',
+    title: 'n8n Business Process Automation',
+    period: 'Aug 2025 — Present',
+    context:
+      'Routine back-office work — email handling, price updates, invoice creation — was done by hand.',
+    owned: [
+      'n8n workflows across 10+ business processes',
+      'Integrations with email, pricing and invoicing systems via REST APIs and webhooks',
+    ],
+    results: ['90%+ of manual effort saved across the automated processes'],
+    tags: ['n8n', 'Webhooks', 'REST APIs', 'Automation'],
   },
   {
     company: 'Microtek New Technologies Pvt. Ltd.',
     title: 'MIS Automation & KPI Dashboards',
     period: 'Aug 2024 — Aug 2025',
     context:
-      'Manufacturing reporting across Sales, Purchase, BOM Costing and NPD ran on manual spreadsheet work, slowing decisions at the top.',
+      'Manufacturing reporting across Sales, Purchase, BOM Costing, NPD, Quality and R&D ran on manual spreadsheet work, slowing decisions at the top.',
     owned: [
-      'Automated databases, MIS reports and KPI dashboards using SAP, Google Sheets and Power BI',
+      'KPI dashboards and MIS reports for 10+ departments using SAP, Google Sheets and Power BI',
       'A real-time web app tracking PDCL lab test runs with a completion-time estimation algorithm',
       'Coordination across 10+ cross-functional projects with R&D, Quality and Production',
     ],
@@ -97,8 +132,9 @@ export const work = [
       'Estimated lab completion times from historical run data instead of fixed slot assumptions',
     ],
     results: [
-      'Shortened NPD cycles and reduced defect rates',
-      'Insights presented directly to the CMD and senior management to speed up decisions',
+      'Weekly reporting automated for 10+ departments',
+      'New product development cycles shortened by 23%, with earlier defect detection',
+      'Lab tracking time cut by 20%',
     ],
     tags: ['SAP', 'Power BI', 'JavaScript', 'Google Sheets', 'Data Modelling'],
   },
@@ -109,14 +145,14 @@ export const work = [
     context:
       'Recurring client reporting depended on datasets arriving in inconsistent shapes from several sources.',
     owned: [
-      'Python applications for data processing and reporting, built for reuse rather than as one-off scripts',
+      'Reusable Python applications for data processing and reporting',
       'Collection, cleaning and preparation of datasets with Python, SQL and Excel',
-      'Interactive Power BI and Google Sheets visualisations for business insight',
+      'Interactive Power BI and Google Sheets dashboards for self-serve insight',
     ],
     decisions: [
       'A shared cleaning layer instead of per-client scripts, so a new source meant config rather than new code',
     ],
-    results: ['Reports maintained and delivered with 98% on-time accuracy'],
+    results: ['Recurring reports delivered 98% on time'],
     tags: ['Python', 'SQL', 'Pandas', 'Power BI', 'Excel'],
   },
 ]
@@ -128,12 +164,13 @@ export const experience = [
     location: 'New Delhi, India',
     period: 'Aug 2025 — Present',
     points: [
-      'Built and deployed AI automation workflows in n8n, cutting manual work by over 40%.',
-      'Designed an AI-powered WhatsApp support system on a local LLM (Ollama) to auto-resolve technical and non-technical user queries.',
-      'Developed the B2B eSIM web platform with a TypeScript backend, React frontend, Redis and Kafka.',
-      'Built a cross-platform eSIM mobile app using React Native and Go, integrated with provisioning APIs.',
-      'Provisioned Google Cloud infrastructure (VM, load balancer, DNS, SSL) and configured Cloudflare rules to block bots and threats.',
-      'Led client-facing work — meetings, onboarding and API setups — and drove end-to-end API and webhook testing.',
+      'Cut manual support and wholesale onboarding work by 80%+ across 700+ monthly queries in 100+ languages with a WhatsApp and Telegram AI assistant on a self-hosted LLM (Ollama, Qwen2.5 7B), LangChain, FastAPI and a PWA admin dashboard.',
+      'Helped 1,000+ customers a day find best-fit eSIM products with a RAG-based AI search on a local LLM, using Qdrant and pgvector vector search.',
+      'Saved 90%+ of manual effort across 10+ business processes — email handling, price updates, invoice creation — with n8n automation workflows.',
+      'Scaled a B2B eSIM platform to 500+ clients, 1,000+ eSIM provisions a day and 10,000+ API requests an hour with a TypeScript backend, React frontend, Redis caching and Kafka event streaming.',
+      'Leading a cross-platform mobile app in React Native and Go for one-step eSIM installation without QR scanning, with secure provisioning and OTA activation.',
+      'Doubled blocked malicious traffic (20% → 40%) and cut database query latency from seconds to milliseconds by provisioning Google Cloud with Cloudflare WAF and owning PostgreSQL schema design and query tuning.',
+      'Onboarded 20+ B2B clients by leading client meetings, API setup, and end-to-end API and webhook testing with Postman.',
     ],
   },
   {
@@ -142,59 +179,58 @@ export const experience = [
     location: 'Himachal Pradesh, India',
     period: 'Aug 2024 — Aug 2025',
     points: [
-      'Automated databases, MIS reports and KPI dashboards (Sales, Purchase, BOM Costing, NPD) using SAP, Google Sheets and Power BI.',
-      'Coordinated 10+ cross-functional projects, shortening NPD cycles and reducing defect rates.',
-      'Built a real-time web app to track PDCL lab test runs with a completion-time estimation algorithm.',
-      'Presented data insights to the CMD and senior management to support faster decision-making.',
+      'Automated weekly reporting for 10+ departments with KPI dashboards and MIS reports (Sales, Purchase, BOM Costing, NPD, Quality, R&D) in SAP, Google Sheets and Power BI.',
+      'Shortened new product development cycles by 23% and enabled earlier defect detection by coordinating 10+ cross-functional projects across R&D, Quality and Production.',
+      'Saved 20% of lab tracking time with a real-time web app for PDCL lab test runs, including a completion-time estimation algorithm.',
+      'Accelerated leadership decisions by presenting data-driven insights directly to the CMD and senior management.',
     ],
   },
   {
     role: 'Python Developer / Data Analyst',
     company: 'Extech Digital',
-    location: 'Mohali, Punjab',
+    location: 'Punjab, India',
     period: 'Aug 2023 — Aug 2024',
     points: [
-      'Developed and maintained Python applications for data processing and reporting.',
-      'Collected, cleaned and prepared datasets using Python, SQL and Excel.',
-      'Built interactive visualisations in Power BI and Google Sheets.',
-      'Maintained and delivered reports with 98% on-time accuracy.',
+      'Delivered recurring reports with 98% on-time delivery using reusable Python applications for data processing and reporting.',
+      'Improved the reliability of analysis inputs by collecting, cleaning and preparing datasets with Python, SQL and Excel.',
+      'Gave business teams self-serve insights with interactive dashboards in Power BI and Google Sheets.',
     ],
   },
   {
-    role: 'Telecom Networks & Cybersecurity Trainee',
+    role: 'Integrated Telecom Networks & Cybersecurity Trainee',
     company: 'ALTTC, BSNL',
     location: 'Uttar Pradesh, India',
     period: 'Jul 2023',
     points: [
-      'Industrial training on integrated telecom and data networks — architecture, protocols and cybersecurity practice.',
+      'Industrial training in telecom and data network architecture, protocols and cybersecurity practice.',
     ],
   },
 ]
 
 export const capabilities = [
   {
-    group: 'Product & Frontend',
-    items: ['React', 'React Native', 'Next.js', 'TypeScript', 'JavaScript', 'HTML / CSS', 'PWA'],
+    group: 'AI & Automation',
+    items: ['n8n', 'Ollama', 'Qwen2.5', 'OpenAI API', 'LangChain', 'RAG', 'Prompt Engineering', 'TensorFlow', 'scikit-learn', 'OpenCV'],
+  },
+  {
+    group: 'Web & Mobile',
+    items: ['React', 'React Native', 'Next.js', 'TypeScript', 'JavaScript', 'PWA'],
   },
   {
     group: 'Backend & Integrations',
-    items: ['Node.js', 'Python', 'FastAPI', 'Go', 'REST APIs', 'Webhooks', 'Redis', 'Apache Kafka'],
+    items: ['Node.js', 'Python', 'Go', 'FastAPI', 'REST APIs', 'Webhooks', 'Redis', 'Apache Kafka', 'WhatsApp Business Platform', 'Telegram Bot API'],
   },
   {
-    group: 'AI & Automation',
-    items: ['n8n', 'Ollama', 'OpenAI API', 'LangChain', 'TensorFlow', 'scikit-learn', 'OpenCV'],
-  },
-  {
-    group: 'Data',
-    items: ['PostgreSQL', 'MongoDB', 'VectorDB', 'SQL', 'SAP', 'Pandas', 'NumPy'],
+    group: 'Databases',
+    items: ['PostgreSQL', 'Qdrant', 'pgvector', 'SQL'],
   },
   {
     group: 'Cloud & Security',
-    items: ['Google Cloud', 'Microsoft Azure', 'Cloudflare WAF', 'Firebase', 'Docker', 'Git / GitHub'],
+    items: ['Google Cloud', 'Microsoft Azure', 'Firebase', 'Cloudflare WAF', 'Docker', 'Git / GitHub', 'Postman'],
   },
   {
-    group: 'Analytics',
-    items: ['Power BI', 'Tableau', 'Matplotlib', 'Excel', 'Google Sheets'],
+    group: 'Data & Analytics',
+    items: ['Pandas', 'NumPy', 'Matplotlib', 'Power BI', 'Tableau', 'SAP', 'Excel', 'Google Sheets'],
   },
 ]
 
@@ -202,25 +238,25 @@ export const projects = [
   {
     group: 'AI & Machine Learning',
     items: [
-      { name: 'SignSense', note: 'Real-time webcam sign-language-to-text recognition (OpenCV, TensorFlow).' },
-      { name: 'Diabetic Retinopathy Diagnosis', note: 'CNN–Transformer multi-class classification with a clinical-recommendation GUI.' },
-      { name: 'Predictive Models', note: 'Movie rating, credit card fraud detection and stock price prediction (scikit-learn, TensorFlow).' },
+      { name: 'SignSense', note: '99% accuracy in real-time webcam sign-language-to-text recognition (OpenCV, TensorFlow).' },
+      { name: 'Diabetic Retinopathy Diagnosis', note: '98.2% accuracy in multi-class grading with a CNN–Transformer model, deployed with a clinical-recommendation GUI.' },
+      { name: 'Predictive ML Models', note: 'Fraud detection, stock price forecasting and movie rating models (scikit-learn, TensorFlow).' },
     ],
   },
   {
     group: 'Data Engineering',
     items: [
-      { name: 'AQI Forecasting Pipeline', note: 'Air Quality Index forecasting and analysis on an Azure data engineering pipeline.' },
+      { name: 'AQI Forecasting & Analysis', note: 'End-to-end Azure data engineering pipeline for air quality ingestion, processing and forecasting.' },
       { name: 'KPI Dashboard Suite', note: 'Automated dashboards across Sales, Purchase, BOM Costing, NPD, Quality and R&D.' },
-      { name: 'Madhav E-commerce Dashboard', note: 'Sales and category performance analytics.' },
+      { name: 'Madhav E-commerce Dashboard', note: 'Sales and performance analytics for an e-commerce business.' },
     ],
   },
   {
-    group: 'Web & Mobile',
+    group: 'Web, Mobile & Hardware',
     items: [
-      { name: 'eSIM Mobile App', note: 'React Native and Go, with secure provisioning and OTA activation.' },
+      { name: 'eSIM Mobile App', note: 'React Native and Go — one-step eSIM install without QR scanning, with OTA activation.' },
       { name: 'Lab Test Run Tracker', note: 'Real-time run tracking with completion-time estimation.' },
-      { name: 'Support Admin PWA', note: 'Installable dashboard with offline support for live conversation monitoring.' },
+      { name: 'Hardware (B.Tech)', note: 'Mobile signal jamming circuit; wireless power transmission system.' },
     ],
   },
 ]
@@ -229,19 +265,18 @@ export const education = [
   { degree: 'M.Tech, Data Engineering', school: 'IIT Jodhpur', period: '2024 — 2026' },
   {
     degree: 'B.Tech, Electronics & Communication Engineering',
-    school: 'Guru Jambheshwar University of Science and Technology',
+    school: 'Guru Jambheshwar University of Science and Technology, Hisar',
     period: '2020 — 2024',
   },
 ]
 
 export const certifications = [
-  'Integrated Telecom / Data Network & Cyber Security — ALTTC, BSNL',
-  'Data Science Internship — Codsoft, Internpe',
-  'AWS — Simplilearn',
-  'Power BI — LUDIFU',
-  'Python — LUDIFU, Excellence Technology',
-  'C / C++ — Aptech Learning',
   'AI For India 2.0 — GUVI (Skill India Digital)',
+  'AWS — Simplilearn',
+  'Data Science Internship — Codsoft, Internpe',
+  'Python — LUDIFU, Excellence Technology',
+  'Power BI — LUDIFU',
+  'C / C++ — Aptech Learning',
 ]
 
 export const nav = [

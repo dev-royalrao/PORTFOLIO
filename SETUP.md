@@ -87,7 +87,7 @@ On Netlify / Vercel, set the same names in that host's environment settings.
 
 ## What's deliberately left out
 
-- Phone number and client domains (esim-api.com etc.) — you asked to keep those private.
+- Phone number and client domains (esim-api.com, holidayesim.com etc.) — you asked to keep those private.
   They're still in the PDF at `public/Royal_Rao_Resume.pdf`, so swap that file for a
   redacted version if you want them off the site entirely.
 - No CSS framework, no router, no analytics — plain CSS variables handle theming,

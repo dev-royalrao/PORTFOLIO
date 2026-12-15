@@ -186,7 +186,7 @@ const Work = () => (
     id="work"
     eyebrow="Selected work"
     title="What I have built"
-    intro="Four pieces of work, with the context, the decisions behind them and what actually came out."
+    intro="Production work, with the context, the decisions behind it and what actually came out."
   >
     <div className="cards">
       {work.map((w) => (
@@ -206,10 +206,12 @@ const Work = () => (
               <h4>What I owned</h4>
               <ul>{w.owned.map((i) => <li key={i}>{i}</li>)}</ul>
             </div>
-            <div>
-              <h4>Decisions</h4>
-              <ul>{w.decisions.map((i) => <li key={i}>{i}</li>)}</ul>
-            </div>
+            {w.decisions && (
+              <div>
+                <h4>Decisions</h4>
+                <ul>{w.decisions.map((i) => <li key={i}>{i}</li>)}</ul>
+              </div>
+            )}
             <div>
               <h4>Results</h4>
               <ul>{w.results.map((i) => <li key={i}>{i}</li>)}</ul>
@@ -286,18 +288,18 @@ const About = () => (
       <div className="prose">
         <p>
           I am a Senior Developer based in {profile.location}, working across full-stack
-          development and AI-driven automation. Most of my day is spent somewhere between a
-          TypeScript service, a Python automation pipeline and a PostgreSQL query that needs to be
-          faster than it currently is.
+          engineering and AI-driven automation. Most of my day is spent somewhere between a
+          TypeScript service, a self-hosted LLM, an n8n workflow and a PostgreSQL query that needs
+          to be faster than it currently is.
         </p>
         <p>
-          I am finishing an M.Tech in Data Engineering at IIT Jodhpur alongside my work, which keeps
-          the data side of what I build honest — pipelines, model work and the infrastructure
+          My M.Tech in Data Engineering at IIT Jodhpur, done alongside my work, keeps the data side
+          of what I build honest — pipelines, model work and the infrastructure
           underneath them rather than just the application layer.
         </p>
         <p>
           The work I enjoy most sits where a business process is still manual and does not need to
-          be: support queues, reporting, provisioning. That is where automation pays for itself
+          be: support queues, back-office email and invoicing, reporting, provisioning. That is where automation pays for itself
           quickly and measurably.
         </p>
       </div>
